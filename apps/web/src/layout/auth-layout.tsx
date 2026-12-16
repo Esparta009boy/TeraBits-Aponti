@@ -4,15 +4,25 @@ import { Brand } from "./brand";
 
 export function AuthLayout() {
   const { token } = useSession();
-  if (token) return <Navigate to="/dashboard" replace />;
+
+  if (token) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   return (
-    <main className="grid min-h-dvh place-items-center px-5 py-10">
-      <div className="w-full max-w-md">
-        <div className="mb-7"><Brand /></div>
-        <div className="rounded-2xl border border-forest-800 bg-forest-900 p-6 shadow-xl shadow-black/15 sm:p-9">
-          <Outlet />
+    <main className="auth-shell">
+      <div className="auth-container">
+        <div className="auth-brand">
+          <Brand />
         </div>
+
+        <section className="auth-card" aria-label="Autenticação">
+          <Outlet />
+        </section>
+
+        <p className="mt-6 text-center text-xs text-neutral-500">
+          Terabits · Plataforma de deploy
+        </p>
       </div>
     </main>
   );
